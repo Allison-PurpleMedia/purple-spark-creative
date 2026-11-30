@@ -193,10 +193,9 @@ export default function GetStarted() {
                 Select your template above, then pay your deposit below to unlock the website brief form.
               </p>
               
-              <a href="#" style={{ display: 'inline-block', padding: '16px 32px', background: '#7c3aed', color: 'white', fontWeight: 600, borderRadius: 12, textDecoration: 'none', marginBottom: 32 }}>
-                {/* TODO: Stripe deposit link goes here */}
-                Pay Deposit - $748.50
-              </a>
+              <div style={{ display: 'inline-block', padding: '16px 32px', background: isDark ? 'rgba(124, 58, 237, 0.25)' : '#f5f0ff', color: isDark ? '#c4b5fd' : '#7c3aed', fontWeight: 600, borderRadius: 12, marginBottom: 32, border: '2px dashed #7c3aed', fontSize: '1rem' }}>
+                Online payments coming soon
+              </div>
             </div>
             
             <div style={{ position: 'relative', marginTop: 48, borderRadius: 16, overflow: 'hidden' }}>
