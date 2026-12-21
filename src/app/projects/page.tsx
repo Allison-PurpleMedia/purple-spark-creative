@@ -1,0 +1,198 @@
+'use client';
+
+import Link from 'next/link';
+import Image from 'next/image';
+import { useState, useEffect } from 'react';
+import { ArrowRight, Facebook, Globe, Instagram, Moon, PenTool, Sun } from 'lucide-react';
+
+const lightPurplePaperTexture = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22480%22%3E%3Cfilter%20id%3D%22crumple%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22turbulence%22%20baseFrequency%3D%220.015%200.04%22%20numOctaves%3D%223%22%20seed%3D%2227%22%20result%3D%22noise%22%2F%3E%3CfeDiffuseLighting%20in%3D%22noise%22%20lighting-color%3D%22%23ffffff%22%20surfaceScale%3D%227%22%20diffuseConstant%3D%221.2%22%20result%3D%22light%22%3E%3CfeDistantLight%20azimuth%3D%22225%22%20elevation%3D%2242%22%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%22480%22%20height%3D%22480%22%20fill%3D%22%23f4edfb%22%2F%3E%3Crect%20width%3D%22480%22%20height%3D%22480%22%20filter%3D%22url(%23crumple)%22%20opacity%3D%220.11%22%20style%3D%22mix-blend-mode%3Amultiply%22%2F%3E%3C%2Fsvg%3E";
+
+const socialProjects = [
+  {
+    title: 'Client Testimonial Reel',
+    description: 'A branded testimonial video layout with a laptop mock-up.',
+    videoUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F785756216249587&show_text=false&width=500',
+  },
+  {
+    title: 'Social Graphics & Scheduling',
+    description: 'A branded promotional reel created for social media engagement.',
+    videoUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F139782255673309&show_text=false&width=500',
+  },
+];
+
+export default function Projects() {
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    const saved = localStorage.getItem('darkMode');
+    if (saved === 'true') setIsDark(true);
+  }, []);
+
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [isDark]);
+
+  const bodyText = isDark ? '#cbd5e1' : '#64748b';
+  const headingText = isDark ? 'white' : '#1e293b';
+  const cardBackground = isDark ? '#2D1B4E' : '#ffffff';
+
+  return (
+    <div style={{ minHeight: '100vh', backgroundColor: isDark ? '#1A0A2E' : '#f4edfb', backgroundImage: isDark ? 'none' : `url("${lightPurplePaperTexture}")`, backgroundRepeat: 'repeat', backgroundSize: '480px 480px', transition: 'background 0.3s' }}>
+      <style>{`
+        .projects-nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+        .projects-nav a { text-decoration: none; }
+        .projects-hero-title { font-size: 3rem; }
+        .projects-section-title { font-size: 2.25rem; }
+        .projects-social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .projects-cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        @media (max-width: 760px) {
+          .projects-nav .nav-secondary { display: none; }
+          .projects-hero-title { font-size: 2.35rem; }
+          .projects-section-title { font-size: 1.85rem; }
+          .projects-social-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 440px) {
+          .projects-nav { gap: 8px; }
+          .projects-nav .nav-portfolio { display: none; }
+          .projects-nav .contact-link { padding: 9px 12px !important; }
+        }
+      `}</style>
+
+      <header style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, background: isDark ? 'rgba(26, 10, 46, 0.92)' : 'rgba(255, 255, 255, 0.9)', backdropFilter: 'blur(12px)', borderBottom: isDark ? '1px solid rgba(123, 47, 190, 0.3)' : '1px solid rgba(123, 47, 190, 0.15)' }}>
+        <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 24px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 72, gap: 16 }}>
+            <Link href="/" aria-label="Purple Spark Creative home" style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+              <Image src="/logo.png" alt="Purple Spark Creative" width={40} height={40} style={{ height: 40, width: 'auto' }} />
+            </Link>
+            <nav className="projects-nav" aria-label="Main navigation">
+              <Link className="nav-secondary" href="/#services" style={{ color: isDark ? '#c4b5fd' : '#475569' }}>Services</Link>
+              <Link className="nav-secondary" href="/#pricing" style={{ color: isDark ? '#c4b5fd' : '#475569' }}>Pricing</Link>
+              <Link className="nav-portfolio" href="/projects" aria-current="page" style={{ color: '#7c3aed', fontWeight: 600 }}>Portfolio</Link>
+              <Link className="nav-secondary" href="/get-started" style={{ color: isDark ? '#c4b5fd' : '#475569', fontWeight: 500 }}>Get Started</Link>
+              <button
+                type="button"
+                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                onClick={() => { setIsDark(!isDark); localStorage.setItem('darkMode', (!isDark).toString()); }}
+                style={{ padding: 8, borderRadius: 8, background: isDark ? '#7B2FBE' : '#f1f5f9', color: isDark ? 'white' : '#475569', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+              >
+                {isDark ? <Sun size={20} /> : <Moon size={20} />}
+              </button>
+              <Link className="contact-link" href="/#contact" style={{ padding: '10px 20px', background: '#7B2FBE', color: 'white', fontWeight: 500, borderRadius: 12 }}>Contact Us</Link>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main style={{ paddingTop: 72 }}>
+        <section style={{ position: 'relative', overflow: 'hidden', padding: '96px 24px 80px', background: 'linear-gradient(135deg, #6d28d9 0%, #7c3aed 50%, #a855f7 100%)', textAlign: 'center' }}>
+          <div style={{ position: 'absolute', top: -100, left: -80, width: 320, height: 320, background: 'rgba(0, 212, 255, 0.18)', borderRadius: '50%', filter: 'blur(60px)' }} />
+          <div style={{ position: 'absolute', bottom: -120, right: -80, width: 360, height: 360, background: 'rgba(255, 255, 255, 0.14)', borderRadius: '50%', filter: 'blur(70px)' }} />
+          <div style={{ position: 'relative', maxWidth: 850, margin: '0 auto' }}>
+            <p style={{ display: 'inline-block', margin: '0 0 20px', padding: '8px 16px', borderRadius: 9999, background: 'rgba(255,255,255,0.18)', color: 'white', fontSize: '0.875rem', fontWeight: 600, letterSpacing: '0.04em' }}>PURPLE SPARK CREATIVE PORTFOLIO</p>
+            <h1 className="projects-hero-title" style={{ margin: '0 0 20px', color: 'white', fontWeight: 700, lineHeight: 1.15 }}>Our Projects</h1>
+            <p style={{ maxWidth: 650, margin: '0 auto', color: 'rgba(255,255,255,0.9)', fontSize: '1.125rem', lineHeight: 1.7 }}>A growing collection of brands and creative content designed to help small businesses stand out.</p>
+          </div>
+        </section>
+
+        <section id="logo-designs" style={{ padding: '80px 24px', background: isDark ? '#1A0A2E' : 'rgba(255, 255, 255, 0.35)' }}>
+          <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+            <div style={{ textAlign: 'center', marginBottom: 40 }}>
+              <div style={{ width: 56, height: 56, margin: '0 auto 16px', borderRadius: 16, background: 'linear-gradient(135deg, rgba(123,47,190,0.18), rgba(0,212,255,0.18))', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <PenTool size={28} color="#7c3aed" />
+              </div>
+              <h2 className="projects-section-title" style={{ margin: '0 0 12px', color: headingText, fontWeight: 700 }}>Logo Designs</h2>
+              <p style={{ margin: 0, color: bodyText }}>Distinctive, memorable identities created for each business.</p>
+            </div>
+
+            <article style={{ maxWidth: 720, margin: '0 auto', background: cardBackground, borderRadius: 20, overflow: 'hidden', border: '1px solid rgba(123, 47, 190, 0.22)', boxShadow: '0 18px 45px rgba(70, 30, 110, 0.12)' }}>
+              <div style={{ aspectRatio: '4/3', background: '#000000', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                <img src="/LLC%20-%207.png" alt="Tree of Life custom tree-woman logo in a warm orange colour palette" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+              </div>
+              <div style={{ padding: 28 }}>
+                <p style={{ margin: '0 0 8px', color: '#7c3aed', fontWeight: 600, fontSize: '0.875rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Logo Design</p>
+                <h3 style={{ margin: '0 0 10px', color: headingText, fontSize: '1.5rem' }}>Tree of Life Logo</h3>
+                <p style={{ margin: 0, color: bodyText, lineHeight: 1.65 }}>A custom tree-woman silhouette with a warm orange colour palette, created to form a distinctive and meaningful brand identity.</p>
+              </div>
+            </article>
+            <p style={{ margin: '24px 0 0', color: bodyText, textAlign: 'center', fontSize: '0.9rem' }}>More logo projects will be added here as they are completed.</p>
+          </div>
+        </section>
+
+        <section id="social-media" style={{ padding: '80px 24px', background: isDark ? '#1f2937' : 'rgba(245, 240, 255, 0.4)' }}>
+          <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+            <div style={{ textAlign: 'center', marginBottom: 40 }}>
+              <h2 className="projects-section-title" style={{ margin: '0 0 12px', color: headingText, fontWeight: 700 }}>Social Media Content</h2>
+              <p style={{ margin: 0, color: bodyText }}>Branded graphics and reels designed for engaging social feeds.</p>
+            </div>
+            <div className="projects-social-grid">
+              {socialProjects.map((project) => (
+                <article key={project.title} style={{ background: cardBackground, borderRadius: 20, overflow: 'hidden', border: '1px solid rgba(123, 47, 190, 0.22)', boxShadow: '0 12px 30px rgba(70, 30, 110, 0.1)' }}>
+                  <div style={{ aspectRatio: '4/3', background: '#1A0A2E' }}>
+                    <iframe
+                      src={project.videoUrl}
+                      title={project.title}
+                      loading="lazy"
+                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                      allowFullScreen
+                      style={{ width: '100%', height: '100%', border: 'none' }}
+                    />
+                  </div>
+                  <div style={{ padding: 24 }}>
+                    <p style={{ margin: '0 0 8px', color: '#7c3aed', fontWeight: 600, fontSize: '0.875rem' }}>Social Media Content</p>
+                    <h3 style={{ margin: '0 0 8px', color: headingText, fontSize: '1.25rem' }}>{project.title}</h3>
+                    <p style={{ margin: 0, color: bodyText, lineHeight: 1.6 }}>{project.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="website-designs" style={{ padding: '80px 24px', background: isDark ? '#1A0A2E' : 'rgba(255, 255, 255, 0.35)' }}>
+          <div style={{ maxWidth: 1000, margin: '0 auto' }}>
+            <div style={{ textAlign: 'center', marginBottom: 40 }}>
+              <h2 className="projects-section-title" style={{ margin: '0 0 12px', color: headingText, fontWeight: 700 }}>Website Designs</h2>
+              <p style={{ margin: 0, color: bodyText }}>A dedicated space for future desktop and mobile website mock-ups.</p>
+            </div>
+            <div style={{ padding: '64px 28px', border: '2px dashed rgba(124, 58, 237, 0.55)', borderRadius: 24, background: isDark ? 'rgba(45, 27, 78, 0.65)' : 'rgba(255, 255, 255, 0.7)', textAlign: 'center' }}>
+              <div style={{ width: 72, height: 72, margin: '0 auto 20px', borderRadius: 20, background: 'linear-gradient(135deg, #7c3aed, #a855f7)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 12px 28px rgba(124, 58, 237, 0.25)' }}>
+                <Globe size={36} color="white" />
+              </div>
+              <p style={{ display: 'inline-block', margin: '0 0 16px', padding: '6px 12px', borderRadius: 9999, color: '#7c3aed', background: isDark ? 'rgba(124, 58, 237, 0.18)' : '#f5f0ff', fontSize: '0.8rem', fontWeight: 600 }}>SPACE RESERVED FOR FUTURE WORK</p>
+              <h3 style={{ margin: '0 0 12px', color: headingText, fontSize: '1.65rem' }}>Website mock-ups coming soon</h3>
+              <p style={{ maxWidth: 570, margin: '0 auto', color: bodyText, lineHeight: 1.7 }}>This gallery is ready for website design previews. New desktop and mobile mock-ups will be added here as website projects are completed.</p>
+            </div>
+          </div>
+        </section>
+
+        <section style={{ padding: '72px 24px', background: isDark ? '#2D1B4E' : '#f5f0ff', textAlign: 'center' }}>
+          <div style={{ maxWidth: 760, margin: '0 auto' }}>
+            <h2 style={{ margin: '0 0 16px', color: headingText, fontSize: '2rem' }}>Like what you see?</h2>
+            <p style={{ margin: '0 0 28px', color: bodyText, lineHeight: 1.7 }}>Let&apos;s create a visual identity that helps your business stand out.</p>
+            <div className="projects-cta-buttons">
+              <Link href="/get-started" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '14px 26px', background: '#7c3aed', color: 'white', fontWeight: 600, borderRadius: 12, textDecoration: 'none' }}>Start a Project <ArrowRight size={19} /></Link>
+              <Link href="/#contact" style={{ display: 'inline-flex', alignItems: 'center', padding: '14px 26px', background: 'transparent', color: '#7c3aed', fontWeight: 600, borderRadius: 12, border: '2px solid #7c3aed', textDecoration: 'none' }}>Contact Us</Link>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer style={{ padding: '32px 24px', background: isDark ? '#12071f' : '#ffffff', borderTop: '1px solid rgba(123, 47, 190, 0.18)' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <Image src="/logo.png" alt="" width={32} height={32} style={{ height: 32, width: 'auto' }} />
+            <span style={{ color: bodyText, fontSize: '0.875rem' }}>© 2026 Purple Spark Creative. All rights reserved.</span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <a href="https://facebook.com/purplesparkcreative" target="_blank" rel="noopener noreferrer" aria-label="Purple Spark Creative on Facebook" style={{ color: '#7c3aed' }}><Facebook size={21} /></a>
+            <a href="https://instagram.com/purplesparkcreative" target="_blank" rel="noopener noreferrer" aria-label="Purple Spark Creative on Instagram" style={{ color: '#7c3aed' }}><Instagram size={21} /></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
