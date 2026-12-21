@@ -19,6 +19,36 @@ const portfolio = [
   { title: 'Social Campaigns', category: 'Social Media', image: 'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&q=80' },
 ];
 
+const designPackages = [
+  {
+    title: 'Logo Design',
+    shortTitle: 'Logo',
+    price: 'From A$497',
+    description: 'A unique, memorable logo tailored to your business personality and target audience.',
+    features: ['2 initial concepts', '3 revision rounds', 'Primary and alternate logos', 'PNG, JPG, SVG and PDF files'],
+    deposit: 'A$248.50',
+    paymentUrl: 'https://buy.stripe.com/eVq7sKcta8iX1ajgWx6Ri02',
+  },
+  {
+    title: 'Branding Kit',
+    shortTitle: 'Branding Kit',
+    price: 'From A$997',
+    description: 'Everything you need for a consistent, professional brand identity.',
+    features: ['Complete logo suite', 'Colour palette and typography', 'Brand guidelines PDF', 'Social media profile assets'],
+    deposit: 'A$498.50',
+    paymentUrl: 'https://buy.stripe.com/bJedR850IeHl6uD0Xz6Ri03',
+  },
+  {
+    title: 'Social Media Graphics',
+    shortTitle: 'Graphics',
+    price: 'A$497 for 10 graphics',
+    description: 'Eye-catching, on-brand graphics you can customise and use again.',
+    features: ['10 custom editable Canva templates', 'Sizing for up to 2 platforms', '2 revision rounds', 'Additional graphics: A$35 each'],
+    deposit: 'A$248.50',
+    paymentUrl: 'https://buy.stripe.com/dRmdR8dxe8iX6uD49L6Ri04',
+  },
+];
+
 export default function Home() {
   const [isDark, setIsDark] = useState(false);
   const pathname = usePathname();
@@ -122,8 +152,42 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Pricing Section */}
-        <section id="pricing" style={{ padding: '80px 0', background: isDark ? '#1f2937' : '#f5f0ff' }}>
+        {/* Creative Design Pricing Section */}
+        <section id="pricing" style={{ padding: '80px 0', background: isDark ? '#1A0A2E' : 'white' }}>
+          <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 24px' }}>
+            <div style={{ textAlign: 'center', marginBottom: 48 }}>
+              <h2 style={{ fontSize: '2.5rem', fontWeight: 700, color: isDark ? 'white' : '#1e293b', marginBottom: 16 }}>Creative Design Packages</h2>
+              <p style={{ color: isDark ? '#9ca3af' : '#64748b', maxWidth: 600, margin: '0 auto' }}>Simple, transparent pricing for your logo, brand and social media design</p>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24 }}>
+              {designPackages.map((pkg) => (
+                <div key={pkg.title} style={{ display: 'flex', flexDirection: 'column', padding: 32, background: isDark ? '#2D1B4E' : '#f5f0ff', borderRadius: 20, border: '1px solid rgba(123, 47, 190, 0.25)', boxShadow: '0 10px 30px rgba(124, 58, 237, 0.08)' }}>
+                  <h3 style={{ fontSize: '1.5rem', fontWeight: 700, color: isDark ? 'white' : '#1e293b', marginBottom: 12 }}>{pkg.title}</h3>
+                  <p style={{ fontSize: '2rem', fontWeight: 800, color: '#7c3aed', marginBottom: 16 }}>{pkg.price}</p>
+                  <p style={{ color: isDark ? '#cbd5e1' : '#64748b', lineHeight: 1.6, marginBottom: 24 }}>{pkg.description}</p>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px' }}>
+                    {pkg.features.map((feature) => (
+                      <li key={feature} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, color: isDark ? '#e5e7eb' : '#475569', marginBottom: 12, fontSize: '0.875rem' }}>
+                        <svg style={{ width: 20, height: 20, color: '#7c3aed', flexShrink: 0 }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" /></svg>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <div style={{ marginTop: 'auto', textAlign: 'center' }}>
+                    <p style={{ color: isDark ? '#cbd5e1' : '#475569', fontWeight: 600, marginBottom: 16 }}>50% deposit: {pkg.deposit}</p>
+                    <a href={pkg.paymentUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'block', background: '#7c3aed', color: 'white', padding: '14px 24px', borderRadius: 8, fontWeight: 600, textDecoration: 'none' }}>
+                      Pay {pkg.shortTitle} Deposit
+                    </a>
+                    <p style={{ color: isDark ? '#94a3b8' : '#64748b', fontSize: '0.75rem', marginTop: 12 }}>Remaining 50% due on completion</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Website Design Pricing Section */}
+        <section id="website-pricing" style={{ padding: '80px 0', background: isDark ? '#1f2937' : '#f5f0ff' }}>
           <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
             <div style={{ textAlign: 'center', marginBottom: 48 }}>
               <h2 style={{ fontSize: '2.5rem', fontWeight: 700, color: isDark ? 'white' : '#1e293b', marginBottom: 16 }}>Website Design Pricing</h2>
@@ -133,7 +197,7 @@ export default function Home() {
               <div style={{ background: isDark ? '#374151' : 'white', borderRadius: 24, boxShadow: '0 20px 60px rgba(124, 58, 237, 0.15)', border: '2px solid #7c3aed', padding: 48 }}>
                 <div style={{ textAlign: 'center', marginBottom: 24 }}>
                   <p style={{ fontSize: '0.875rem', color: isDark ? '#9ca3af' : '#94a3b8', marginBottom: 8 }}>Starting at</p>
-                  <p style={{ fontSize: 56, fontWeight: 800, color: '#7c3aed' }}>From $1,497</p>
+                  <p style={{ fontSize: 56, fontWeight: 800, color: '#7c3aed' }}>From A$1,497</p>
                 </div>
                 <ul style={{ marginBottom: 24, listStyle: 'none', padding: 0 }}>
                   {['Custom website design', 'Mobile responsive', 'Up to 5 pages', 'Contact form', 'Social media links', 'Basic SEO setup', '7 day post-launch support'].map((item) => (
