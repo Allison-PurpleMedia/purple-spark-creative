@@ -15,10 +15,35 @@ const services = [
   { icon: Globe, title: 'Websites', description: 'Modern, responsive websites that convert visitors into customers.' },
 ];
 
-const portfolio = [
-  { title: 'Brand Identity', category: 'Branding', image: 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=600' },
-  { title: 'Logo Collection', category: 'Logo Design', image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600' },
-  { title: 'Social Graphics & Scheduling', category: 'Social Media', image: 'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&q=80' },
+type PortfolioItem = {
+  title: string;
+  category: string;
+  description: string;
+  image?: string;
+  videoUrl?: string;
+  contain?: boolean;
+};
+
+const portfolio: PortfolioItem[] = [
+  {
+    title: 'Tree of Life Logo',
+    category: 'Logo Design',
+    image: '/LLC%20-%207.png',
+    description: 'Custom tree-woman silhouette with a warm orange colour palette.',
+    contain: true,
+  },
+  {
+    title: 'Client Testimonial Reel',
+    category: 'Social Media Content',
+    videoUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F785756216249587&show_text=false&width=500',
+    description: 'A branded testimonial video layout with a laptop mock-up.',
+  },
+  {
+    title: 'Social Graphics & Scheduling',
+    category: 'Social Media Content',
+    videoUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F139782255673309&show_text=false&width=500',
+    description: 'A branded promotional reel created for social media engagement.',
+  },
 ];
 
 const designPackages = [
@@ -237,12 +262,24 @@ export default function Home() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24 }}>
               {portfolio.map((item) => (
                 <div key={item.title} style={{ background: isDark ? '#374151' : '#f5f0ff', borderRadius: 16, overflow: 'hidden', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)' }}>
-                  <div style={{ aspectRatio: '4/3', overflow: 'hidden' }}>
-                    <img src={item.image} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <div style={{ aspectRatio: '4/3', overflow: 'hidden', background: item.contain ? '#000000' : '#1A0A2E' }}>
+                    {item.videoUrl ? (
+                      <iframe
+                        src={item.videoUrl}
+                        title={item.title}
+                        loading="lazy"
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                        allowFullScreen
+                        style={{ width: '100%', height: '100%', border: 'none' }}
+                      />
+                    ) : (
+                      <img src={item.image} alt={item.title} style={{ width: '100%', height: '100%', objectFit: item.contain ? 'contain' : 'cover' }} />
+                    )}
                   </div>
                   <div style={{ padding: 20 }}>
                     <p style={{ fontSize: '0.875rem', color: '#7c3aed', fontWeight: 500, marginBottom: 4 }}>{item.category}</p>
-                    <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: isDark ? 'white' : '#1e293b' }}>{item.title}</h3>
+                    <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: isDark ? 'white' : '#1e293b', marginBottom: 8 }}>{item.title}</h3>
+                    <p style={{ color: isDark ? '#9ca3af' : '#64748b', fontSize: '0.875rem', lineHeight: 1.5 }}>{item.description}</p>
                   </div>
                 </div>
               ))}
