@@ -29,22 +29,30 @@ const templates = [
 
 const steps = [
   { num: 1, title: 'Choose Your Template', desc: 'Browse our 3 professionally designed templates and pick the style that suits your brand' },
-  { num: 2, title: 'Pay Your Deposit', desc: 'A 50% deposit of $748.50 secures your spot and kicks off the project' },
+  { num: 2, title: 'Pay Your Deposit', desc: 'A 50% deposit of A$748.50 secures your spot and kicks off the project' },
   { num: 3, title: 'Fill Out Your Brief', desc: "Once your deposit is confirmed, you'll get access to our website brief form to tell us all about your business" },
   { num: 4, title: 'We Build & Present', desc: 'We design your website based on your chosen template and brief, then present it to you for review' },
   { num: 5, title: 'Review & Refine', desc: 'You get up to 3 rounds of edits to make sure everything is perfect' },
-  { num: 6, title: 'Pay Balance & Go Live', desc: "Once you approve the final design and pay the remaining 50% ($748.50), we deploy your site on Cloudflare and send you your login details" },
+  { num: 6, title: 'Pay Balance & Go Live', desc: "Once you approve the final design and pay the remaining 50% (A$748.50), we deploy your site on Cloudflare and send you your login details" },
 ];
 
 export default function GetStarted() {
   const [isDark, setIsDark] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState<number | null>(null);
+  const [hasPaid, setHasPaid] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === '/';
 
   useEffect(() => {
     const saved = localStorage.getItem('darkMode');
     if (saved === 'true') setIsDark(true);
+    const paymentStatus = new URLSearchParams(window.location.search).get('payment');
+    if (paymentStatus === 'success') {
+      setHasPaid(true);
+      window.setTimeout(() => {
+        document.getElementById('website-brief')?.scrollIntoView({ behavior: 'smooth' });
+      }, 300);
+    }
   }, []);
 
   useEffect(() => {
@@ -190,22 +198,36 @@ export default function GetStarted() {
             <div style={{ background: isDark ? '#2D1B4E' : 'white', borderRadius: 24, padding: 48, boxShadow: '0 20px 60px rgba(124, 58, 237, 0.15)', border: '2px solid #7c3aed', textAlign: 'center' }}>
               <h2 style={{ fontSize: '2rem', fontWeight: 700, color: isDark ? 'white' : '#1e293b', marginBottom: 16 }}>Ready to Get Started?</h2>
               <p style={{ color: isDark ? '#cbd5e1' : '#64748b', marginBottom: 32, maxWidth: 500, margin: '0 auto 32px' }}>
-                Select your template above, then pay your deposit below to unlock the website brief form.
+                {hasPaid ? 'Thank you — your website brief is unlocked below.' : 'Select your template above, then pay your deposit below to unlock the website brief form.'}
               </p>
               
-              <div style={{ display: 'inline-block', padding: '16px 32px', background: isDark ? 'rgba(124, 58, 237, 0.25)' : '#f5f0ff', color: isDark ? '#c4b5fd' : '#7c3aed', fontWeight: 600, borderRadius: 12, marginBottom: 32, border: '2px dashed #7c3aed', fontSize: '1rem' }}>
-                Online payments coming soon
-              </div>
+              {hasPaid ? (
+                <div style={{ display: 'inline-block', padding: '16px 32px', background: isDark ? 'rgba(34, 197, 94, 0.15)' : '#f0fdf4', color: isDark ? '#86efac' : '#15803d', fontWeight: 600, borderRadius: 12, marginBottom: 32, border: '2px solid #22c55e', fontSize: '1rem' }}>
+                  Deposit paid — please complete your website brief below
+                </div>
+              ) : (
+                <div style={{ marginBottom: 32 }}>
+                  <p style={{ color: isDark ? '#cbd5e1' : '#475569', fontSize: '1.125rem', marginBottom: 20 }}>
+                    Website design deposit: <strong>A$748.50</strong>
+                  </p>
+                  <a href="https://buy.stripe.com/7sY4gy0Ks56LbOX8q16Ri01" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', padding: '16px 32px', background: '#7c3aed', color: 'white', fontWeight: 600, borderRadius: 12, textDecoration: 'none', fontSize: '1rem' }}>
+                    Pay A$748.50 Deposit with Stripe
+                  </a>
+                  <p style={{ color: isDark ? '#94a3b8' : '#64748b', fontSize: '0.875rem', marginTop: 16 }}>
+                    Secure online payment powered by Stripe.
+                  </p>
+                </div>
+              )}
             </div>
             
-            <div style={{ position: 'relative', marginTop: 48, borderRadius: 16, overflow: 'hidden' }}>
+            <div id="website-brief" style={{ position: 'relative', marginTop: 48, borderRadius: 16, overflow: 'hidden' }}>
               <iframe
                 src="https://purplemediagroup.aidaform.com/purple-media-group-ai-website-design"
                 width="100%"
-                style={{ border: 'none', minHeight: '900px', filter: 'blur(4px)', pointerEvents: 'none', opacity: 0.5 }}
+                style={{ border: 'none', minHeight: '900px', filter: hasPaid ? 'none' : 'blur(4px)', pointerEvents: hasPaid ? 'auto' : 'none', opacity: hasPaid ? 1 : 0.5 }}
                 title="Website Design Form"
               />
-              <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.3)', padding: 32 }}>
+              <div style={{ position: 'absolute', inset: 0, display: hasPaid ? 'none' : 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.3)', padding: 32 }}>
                 <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
