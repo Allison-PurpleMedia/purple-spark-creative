@@ -148,7 +148,7 @@ export default function Home() {
                   <p style={{ fontSize: '0.875rem', color: isDark ? '#9ca3af' : '#475569', fontWeight: 500, textAlign: 'center', marginTop: 8 }}>Remaining 50% due on completion</p>
                 </div>
                 <div style={{ display: 'flex', gap: 16, marginTop: 32, flexWrap: 'wrap' }}>
-                  <a href="#" style={{ flex: 1, background: '#7c3aed', color: 'white', padding: '14px 28px', borderRadius: 8, fontWeight: 600, border: 'none', cursor: 'pointer', textDecoration: 'none', textAlign: 'center', minWidth: 150 }}>Pay Deposit Now</a>
+                  <a href="https://buy.stripe.com/7sY4gy0Ks56LbOX8q16Ri01" target="_blank" rel="noopener noreferrer" style={{ flex: 1, background: '#7c3aed', color: 'white', padding: '14px 28px', borderRadius: 8, fontWeight: 600, border: 'none', cursor: 'pointer', textDecoration: 'none', textAlign: 'center', minWidth: 150 }}>Pay Deposit Now</a>
                   <Link href="/get-started" style={{ flex: 1, background: 'transparent', color: '#7c3aed', padding: '14px 28px', borderRadius: 8, fontWeight: 600, border: '2px solid #7c3aed', cursor: 'pointer', textDecoration: 'none', textAlign: 'center', minWidth: 150 }}>Get Started</Link>
                 </div>
               </div>
