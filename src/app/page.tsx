@@ -18,7 +18,7 @@ const services = [
 const portfolio = [
   { title: 'Brand Identity', category: 'Branding', image: 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=600' },
   { title: 'Logo Collection', category: 'Logo Design', image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600' },
-  { title: 'Social Campaigns', category: 'Social Media', image: 'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&q=80' },
+  { title: 'Social Graphics & Scheduling', category: 'Social Media', image: 'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&q=80' },
 ];
 
 const designPackages = [
