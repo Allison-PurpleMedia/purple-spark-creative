@@ -6,6 +6,8 @@ import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { Instagram, Facebook, Sun, Moon } from 'lucide-react';
 
+const lightPurplePaperTexture = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22480%22%3E%3Cfilter%20id%3D%22crumple%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22turbulence%22%20baseFrequency%3D%220.015%200.04%22%20numOctaves%3D%223%22%20seed%3D%2227%22%20result%3D%22noise%22%2F%3E%3CfeDiffuseLighting%20in%3D%22noise%22%20lighting-color%3D%22%23ffffff%22%20surfaceScale%3D%227%22%20diffuseConstant%3D%221.2%22%20result%3D%22light%22%3E%3CfeDistantLight%20azimuth%3D%22225%22%20elevation%3D%2242%22%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%22480%22%20height%3D%22480%22%20fill%3D%22%23f4edfb%22%2F%3E%3Crect%20width%3D%22480%22%20height%3D%22480%22%20filter%3D%22url(%23crumple)%22%20opacity%3D%220.11%22%20style%3D%22mix-blend-mode%3Amultiply%22%2F%3E%3C%2Fsvg%3E";
+
 const templates = [
   {
     id: 1,
@@ -64,7 +66,7 @@ export default function GetStarted() {
   }, [isDark]);
 
   return (
-    <div style={{ minHeight: '100vh', background: isDark ? '#1A0A2E' : '#F5F0FF', transition: 'background 0.3s' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: isDark ? '#1A0A2E' : '#f4edfb', backgroundImage: isDark ? 'none' : `url("${lightPurplePaperTexture}")`, backgroundRepeat: 'repeat', backgroundSize: '480px 480px', transition: 'background 0.3s' }}>
       {/* Header */}
       <header style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, background: isDark ? 'rgba(26, 10, 46, 0.9)' : 'rgba(255, 255, 255, 0.85)', backdropFilter: 'blur(12px)', borderBottom: isDark ? '1px solid rgba(123, 47, 190, 0.3)' : '1px solid rgba(123, 47, 190, 0.15)' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 24px' }}>
@@ -116,7 +118,7 @@ export default function GetStarted() {
         </section>
 
         {/* How It Works */}
-        <section style={{ padding: '80px 0', background: isDark ? '#1A0A2E' : 'white' }}>
+        <section style={{ padding: '80px 0', background: isDark ? '#1A0A2E' : 'rgba(255, 255, 255, 0.35)' }}>
           <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 24px' }}>
             <h2 style={{ fontSize: '2.5rem', fontWeight: 700, color: isDark ? 'white' : '#1e293b', textAlign: 'center', marginBottom: 48 }}>How It Works</h2>
             
@@ -141,7 +143,7 @@ export default function GetStarted() {
         </section>
 
         {/* Template Selection */}
-        <section style={{ padding: '80px 0', background: isDark ? '#1A0A2E' : 'linear-gradient(135deg, #f5f0ff 0%, #ffffff 100%)' }}>
+        <section style={{ padding: '80px 0', background: isDark ? '#1A0A2E' : 'rgba(255, 255, 255, 0.2)' }}>
           <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 24px' }}>
             <h2 style={{ fontSize: '2rem', fontWeight: 700, color: isDark ? 'white' : '#1e293b', textAlign: 'center', marginBottom: 48 }}>
               Choose Your Website Template
@@ -193,7 +195,7 @@ export default function GetStarted() {
         </section>
 
         {/* Deposit & Form Section */}
-        <section style={{ padding: '80px 0', background: isDark ? '#1A0A2E' : 'white' }}>
+        <section style={{ padding: '80px 0', background: isDark ? '#1A0A2E' : 'rgba(255, 255, 255, 0.35)' }}>
           <div style={{ maxWidth: 800, margin: '0 auto', padding: '0 24px' }}>
             <div style={{ background: isDark ? '#2D1B4E' : 'white', borderRadius: 24, padding: 48, boxShadow: '0 20px 60px rgba(124, 58, 237, 0.15)', border: '2px solid #7c3aed', textAlign: 'center' }}>
               <h2 style={{ fontSize: '2rem', fontWeight: 700, color: isDark ? 'white' : '#1e293b', marginBottom: 16 }}>Ready to Get Started?</h2>
