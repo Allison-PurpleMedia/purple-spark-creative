@@ -255,7 +255,7 @@ export default function Home() {
                 <h2 style={{ fontSize: '2.5rem', fontWeight: 700, color: isDark ? 'white' : '#1e293b', marginBottom: 8 }}>Our Work</h2>
                 <p style={{ color: isDark ? '#9ca3af' : '#64748b' }}>Recent projects we've worked on</p>
               </div>
-              <Link href="#" style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#7c3aed', fontWeight: 500, textDecoration: 'none' }}>
+              <Link href="/projects" style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#7c3aed', fontWeight: 500, textDecoration: 'none' }}>
                 View All Projects <ArrowRight size={20} />
               </Link>
             </div>
