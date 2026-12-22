@@ -1,4 +1,49 @@
-'use client';
+const websiteConcepts = [
+  {
+    title: 'Willow & Bloom',
+    category: 'Florist Website Concept',
+    description: 'An elegant botanical homepage with soft colours, generous spacing and a simple flower-ordering journey.',
+    domain: 'willowandbloom.example',
+    image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900&auto=format&fit=crop',
+    accent: '#386150',
+    background: '#f8f3ed',
+    text: '#2f3a34',
+    heroTitle: 'Beautiful blooms for every moment',
+    heroText: 'Fresh flowers, thoughtfully arranged.',
+    buttonText: 'Shop flowers',
+    features: ['Bouquets', 'Events', 'Subscriptions'],
+  },
+  {
+    title: 'Paws & Play',
+    category: 'Pet Care Website Concept',
+    description: 'A friendly, energetic design that makes pet-care services easy to understand and simple to book.',
+    domain: 'pawsandplay.example',
+    image: 'https://images.unsplash.com/photo-1552053831-71594a27632d?w=900&auto=format&fit=crop',
+    accent: '#e56b3f',
+    background: '#fff7ed',
+    text: '#16324f',
+    heroTitle: 'Happy pets. Happy people.',
+    heroText: 'Caring for your best friend like family.',
+    buttonText: 'Book a visit',
+    features: ['Day care', 'Grooming', 'Dog walking'],
+  },
+  {
+    title: 'Harbour Coffee Co.',
+    category: 'Café Website Concept',
+    description: 'A warm, contemporary café homepage designed to showcase the menu, atmosphere and location.',
+    domain: 'harbourcoffee.example',
+    image: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&auto=format&fit=crop',
+    accent: '#b7793f',
+    background: '#f5f0e8',
+    text: '#2c2521',
+    heroTitle: 'Good coffee. Great company.',
+    heroText: 'Your new favourite local ritual.',
+    buttonText: 'View our menu',
+    features: ['Our menu', 'Our story', 'Find us'],
+  },
+];
+
+const socialProjects = ['use client';
 
 import Link from 'next/link';
 import Image from 'next/image';
@@ -86,6 +131,7 @@ export default function Projects() {
         .projects-hero-title { font-size: 3rem; }
         .projects-section-title { font-size: 2.25rem; }
         .projects-logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .projects-website-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
         .projects-social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
         .projects-cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
         @media (max-width: 760px) {
@@ -93,6 +139,7 @@ export default function Projects() {
           .projects-hero-title { font-size: 2.35rem; }
           .projects-section-title { font-size: 1.85rem; }
           .projects-logo-grid { grid-template-columns: 1fr; }
+          .projects-website-grid { grid-template-columns: 1fr; }
           .projects-social-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 440px) {
@@ -197,18 +244,59 @@ export default function Projects() {
         </section>
 
         <section id="website-designs" style={{ padding: '80px 24px', background: isDark ? '#1A0A2E' : 'rgba(255, 255, 255, 0.35)' }}>
-          <div style={{ maxWidth: 1000, margin: '0 auto' }}>
+          <div style={{ maxWidth: 1100, margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 40 }}>
               <h2 className="projects-section-title" style={{ margin: '0 0 12px', color: headingText, fontWeight: 700 }}>Website Designs</h2>
-              <p style={{ margin: 0, color: bodyText }}>A dedicated space for future desktop and mobile website mock-ups.</p>
+              <p style={{ margin: 0, color: bodyText }}>Responsive homepage concepts showing different styles for small businesses.</p>
             </div>
-            <div style={{ padding: '64px 28px', border: '2px dashed rgba(124, 58, 237, 0.55)', borderRadius: 24, background: isDark ? 'rgba(45, 27, 78, 0.65)' : 'rgba(255, 255, 255, 0.7)', textAlign: 'center' }}>
-              <div style={{ width: 72, height: 72, margin: '0 auto 20px', borderRadius: 20, background: 'linear-gradient(135deg, #7c3aed, #a855f7)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 12px 28px rgba(124, 58, 237, 0.25)' }}>
-                <Globe size={36} color="white" />
-              </div>
-              <p style={{ display: 'inline-block', margin: '0 0 16px', padding: '6px 12px', borderRadius: 9999, color: '#7c3aed', background: isDark ? 'rgba(124, 58, 237, 0.18)' : '#f5f0ff', fontSize: '0.8rem', fontWeight: 600 }}>SPACE RESERVED FOR FUTURE WORK</p>
-              <h3 style={{ margin: '0 0 12px', color: headingText, fontSize: '1.65rem' }}>Website mock-ups coming soon</h3>
-              <p style={{ maxWidth: 570, margin: '0 auto', color: bodyText, lineHeight: 1.7 }}>This gallery is ready for website design previews. New desktop and mobile mock-ups will be added here as website projects are completed.</p>
+            <div className="projects-website-grid">
+              {websiteConcepts.map((site) => (
+                <article key={site.title} style={{ background: cardBackground, borderRadius: 20, overflow: 'hidden', border: '1px solid rgba(123, 47, 190, 0.22)', boxShadow: '0 18px 45px rgba(70, 30, 110, 0.12)' }}>
+                  <div aria-label={`${site.title} browser-style website mock-up`} style={{ padding: 12, background: isDark ? '#12071f' : '#e9e2f0' }}>
+                    <div style={{ borderRadius: 14, overflow: 'hidden', background: site.background, boxShadow: '0 10px 24px rgba(15, 23, 42, 0.14)' }}>
+                      <div style={{ height: 30, padding: '0 10px', background: '#ffffff', borderBottom: '1px solid #e5e7eb', display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <div style={{ display: 'flex', gap: 4 }}>
+                          <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#fb7185' }} />
+                          <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#fbbf24' }} />
+                          <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#34d399' }} />
+                        </div>
+                        <span style={{ flex: 1, padding: '3px 8px', borderRadius: 9999, background: '#f1f5f9', color: '#94a3b8', fontSize: 7, textAlign: 'center', overflow: 'hidden', whiteSpace: 'nowrap' }}>{site.domain}</span>
+                      </div>
+                      <div style={{ padding: '10px 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: site.text }}>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 9, fontWeight: 700 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: site.accent }} />{site.title}</span>
+                        <span style={{ fontSize: 7, opacity: 0.75, letterSpacing: '0.03em' }}>Home &nbsp; About &nbsp; Contact</span>
+                      </div>
+                      <div style={{ position: 'relative', height: 168, overflow: 'hidden', background: site.accent }}>
+                        <img src={site.image} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.42) 65%, rgba(15, 23, 42, 0.12) 100%)' }} />
+                        <div style={{ position: 'absolute', inset: 0, padding: '20px 18px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', color: 'white' }}>
+                          <span style={{ marginBottom: 7, fontSize: 7, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', opacity: 0.85 }}>WELCOME TO {site.title}</span>
+                          <h3 style={{ maxWidth: 205, margin: '0 0 7px', fontSize: 20, lineHeight: 1.12 }}>{site.heroTitle}</h3>
+                          <p style={{ margin: '0 0 12px', fontSize: 8, opacity: 0.9 }}>{site.heroText}</p>
+                          <span style={{ padding: '6px 10px', borderRadius: 5, background: site.accent, color: 'white', fontSize: 8, fontWeight: 700 }}>{site.buttonText}</span>
+                        </div>
+                      </div>
+                      <div style={{ padding: 12, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 7 }}>
+                        {site.features.map((feature) => (
+                          <span key={feature} style={{ padding: '9px 4px', borderRadius: 6, background: '#ffffff', color: site.text, fontSize: 7, fontWeight: 600, textAlign: 'center', boxShadow: '0 2px 6px rgba(15, 23, 42, 0.06)' }}>{feature}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <div style={{ padding: 24 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 10 }}>
+                      <p style={{ margin: 0, color: '#7c3aed', fontWeight: 600, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{site.category}</p>
+                      <span style={{ flexShrink: 0, padding: '4px 8px', borderRadius: 9999, background: isDark ? 'rgba(124, 58, 237, 0.18)' : '#f5f0ff', color: '#7c3aed', fontSize: '0.65rem', fontWeight: 700 }}>DEMO</span>
+                    </div>
+                    <h3 style={{ margin: '0 0 9px', color: headingText, fontSize: '1.25rem' }}>{site.title}</h3>
+                    <p style={{ margin: 0, color: bodyText, lineHeight: 1.6, fontSize: '0.9rem' }}>{site.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p style={{ maxWidth: 700, margin: '26px auto 0', color: bodyText, textAlign: 'center', fontSize: '0.85rem', lineHeight: 1.6 }}>These are self-initiated concept designs created to demonstrate layout and visual direction. They are not presented as client work.</p>
+            <div style={{ textAlign: 'center', marginTop: 30 }}>
+              <Link href="/get-started" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '14px 26px', background: '#7c3aed', color: 'white', fontWeight: 600, borderRadius: 12, textDecoration: 'none' }}>Start Your Website Project <ArrowRight size={19} /></Link>
             </div>
           </div>
         </section>
