@@ -7,6 +7,44 @@ import { ArrowRight, Facebook, Globe, Instagram, Moon, PenTool, Sun } from 'luci
 
 const lightPurplePaperTexture = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22480%22%3E%3Cfilter%20id%3D%22crumple%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22turbulence%22%20baseFrequency%3D%220.015%200.04%22%20numOctaves%3D%223%22%20seed%3D%2227%22%20result%3D%22noise%22%2F%3E%3CfeDiffuseLighting%20in%3D%22noise%22%20lighting-color%3D%22%23ffffff%22%20surfaceScale%3D%227%22%20diffuseConstant%3D%221.2%22%20result%3D%22light%22%3E%3CfeDistantLight%20azimuth%3D%22225%22%20elevation%3D%2242%22%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%22480%22%20height%3D%22480%22%20fill%3D%22%23f4edfb%22%2F%3E%3Crect%20width%3D%22480%22%20height%3D%22480%22%20filter%3D%22url(%23crumple)%22%20opacity%3D%220.11%22%20style%3D%22mix-blend-mode%3Amultiply%22%2F%3E%3C%2Fsvg%3E";
 
+const logoProjects = [
+  {
+    title: 'Tree of Life Logo',
+    image: '/LLC%20-%207.png',
+    alt: 'Tree of Life custom tree-woman logo in warm orange',
+    description: 'A custom tree-woman silhouette with a warm orange colour palette and meaningful natural symbolism.',
+    background: '#000000',
+  },
+  {
+    title: 'ACMU Circle Logo',
+    image: '/ACMU%20Circle%20Logo%20%2B%20Transparent.png',
+    alt: 'Australian Chinese Medicine Union circular multi-coloured logo',
+    description: 'A circular, multi-coloured emblem created for the Australian Chinese Medicine Union.',
+    background: '#000000',
+  },
+  {
+    title: 'Rainbow Hub Logo',
+    image: '/Rainbow%20Hub%20Logo%20%281%29.png.png',
+    alt: 'Rainbow Hub colourful infinity-style logo with connected figures',
+    description: 'A vibrant rainbow infinity-style symbol with interconnected figures, expressing connection and community.',
+    background: '#000000',
+  },
+  {
+    title: 'The Mystic Oracle Logo',
+    image: '/Ros%20Logo%201-1%20-Green%20%23009966.png.png',
+    alt: 'The Mystic Oracle green celestial emblem with a central pentacle',
+    description: 'A mystical green emblem featuring celestial details, luminous linework and a central pentacle.',
+    background: '#202124',
+  },
+  {
+    title: 'FFF Logo',
+    image: '/FFF%20logo.png',
+    alt: 'FFF illustrated winged heart and stethoscope logo in purple and teal',
+    description: 'An illustrated winged heart and stethoscope emblem in rich purple and teal tones.',
+    background: '#ffffff',
+  },
+];
+
 const socialProjects = [
   {
     title: 'Client Testimonial Reel',
@@ -47,12 +85,14 @@ export default function Projects() {
         .projects-nav a { text-decoration: none; }
         .projects-hero-title { font-size: 3rem; }
         .projects-section-title { font-size: 2.25rem; }
+        .projects-logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
         .projects-social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
         .projects-cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
         @media (max-width: 760px) {
           .projects-nav .nav-secondary { display: none; }
           .projects-hero-title { font-size: 2.35rem; }
           .projects-section-title { font-size: 1.85rem; }
+          .projects-logo-grid { grid-template-columns: 1fr; }
           .projects-social-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 440px) {
@@ -108,16 +148,20 @@ export default function Projects() {
               <p style={{ margin: 0, color: bodyText }}>Distinctive, memorable identities created for each business.</p>
             </div>
 
-            <article style={{ maxWidth: 720, margin: '0 auto', background: cardBackground, borderRadius: 20, overflow: 'hidden', border: '1px solid rgba(123, 47, 190, 0.22)', boxShadow: '0 18px 45px rgba(70, 30, 110, 0.12)' }}>
-              <div style={{ aspectRatio: '4/3', background: '#000000', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-                <img src="/LLC%20-%207.png" alt="Tree of Life custom tree-woman logo in a warm orange colour palette" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-              </div>
-              <div style={{ padding: 28 }}>
-                <p style={{ margin: '0 0 8px', color: '#7c3aed', fontWeight: 600, fontSize: '0.875rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Logo Design</p>
-                <h3 style={{ margin: '0 0 10px', color: headingText, fontSize: '1.5rem' }}>Tree of Life Logo</h3>
-                <p style={{ margin: 0, color: bodyText, lineHeight: 1.65 }}>A custom tree-woman silhouette with a warm orange colour palette, created to form a distinctive and meaningful brand identity.</p>
-              </div>
-            </article>
+            <div className="projects-logo-grid">
+              {logoProjects.map((logo) => (
+                <article key={logo.title} style={{ display: 'flex', flexDirection: 'column', background: cardBackground, borderRadius: 20, overflow: 'hidden', border: '1px solid rgba(123, 47, 190, 0.22)', boxShadow: '0 18px 45px rgba(70, 30, 110, 0.12)' }}>
+                  <div style={{ aspectRatio: '1', background: logo.background, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                    <img src={logo.image} alt={logo.alt} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                  </div>
+                  <div style={{ padding: 24, flex: 1 }}>
+                    <p style={{ margin: '0 0 8px', color: '#7c3aed', fontWeight: 600, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Logo Design</p>
+                    <h3 style={{ margin: '0 0 10px', color: headingText, fontSize: '1.25rem' }}>{logo.title}</h3>
+                    <p style={{ margin: 0, color: bodyText, lineHeight: 1.6, fontSize: '0.9rem' }}>{logo.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
             <p style={{ margin: '24px 0 0', color: bodyText, textAlign: 'center', fontSize: '0.9rem' }}>More logo projects will be added here as they are completed.</p>
           </div>
         </section>
