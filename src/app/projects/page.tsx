@@ -1,3 +1,50 @@
+'use client';
+
+import Link from 'next/link';
+import Image from 'next/image';
+import { useState, useEffect } from 'react';
+import { ArrowRight, Facebook, Instagram, Moon, PenTool, Sun } from 'lucide-react';
+
+const lightPurplePaperTexture = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22480%22%3E%3Cfilter%20id%3D%22crumple%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22turbulence%22%20baseFrequency%3D%220.015%200.04%22%20numOctaves%3D%223%22%20seed%3D%2227%22%20result%3D%22noise%22%2F%3E%3CfeDiffuseLighting%20in%3D%22noise%22%20lighting-color%3D%22%23ffffff%22%20surfaceScale%3D%227%22%20diffuseConstant%3D%221.2%22%20result%3D%22light%22%3E%3CfeDistantLight%20azimuth%3D%22225%22%20elevation%3D%2242%22%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%22480%22%20height%3D%22480%22%20fill%3D%22%23f4edfb%22%2F%3E%3Crect%20width%3D%22480%22%20height%3D%22480%22%20filter%3D%22url(%23crumple)%22%20opacity%3D%220.11%22%20style%3D%22mix-blend-mode%3Amultiply%22%2F%3E%3C%2Fsvg%3E";
+
+const logoProjects = [
+  {
+    title: 'Tree of Life Logo',
+    image: '/LLC%20-%207.png',
+    alt: 'Tree of Life custom tree-woman logo in warm orange',
+    description: 'A custom tree-woman silhouette with a warm orange colour palette and meaningful natural symbolism.',
+    background: '#000000',
+  },
+  {
+    title: 'ACMU Circle Logo',
+    image: '/ACMU%20Circle%20Logo%20%2B%20Transparent.png',
+    alt: 'Australian Chinese Medicine Union circular multi-coloured logo',
+    description: 'A circular, multi-coloured emblem created for the Australian Chinese Medicine Union.',
+    background: '#000000',
+  },
+  {
+    title: 'Rainbow Hub Logo',
+    image: '/Rainbow%20Hub%20Logo%20%281%29.png.png',
+    alt: 'Rainbow Hub colourful infinity-style logo with connected figures',
+    description: 'A vibrant rainbow infinity-style symbol with interconnected figures, expressing connection and community.',
+    background: '#000000',
+  },
+  {
+    title: 'The Psychic Online Logo',
+    image: '/Ros%20Logo%201-1%20-Green%20%23009966.png.png',
+    alt: 'The Psychic Online green celestial emblem with a central pentacle',
+    description: 'A mystical green emblem featuring celestial details, luminous linework and a central pentacle.',
+    background: '#202124',
+  },
+  {
+    title: 'FFF Logo',
+    image: '/FFF%20logo.png',
+    alt: 'FFF illustrated winged heart and stethoscope logo in purple and teal',
+    description: 'An illustrated winged heart and stethoscope emblem in rich purple and teal tones.',
+    background: '#ffffff',
+  },
+];
+
 const websiteConcepts = [
   {
     title: 'Willow & Bloom',
@@ -40,53 +87,6 @@ const websiteConcepts = [
     heroText: 'Your new favourite local ritual.',
     buttonText: 'View our menu',
     features: ['Our menu', 'Our story', 'Find us'],
-  },
-];
-
-const socialProjects = ['use client';
-
-import Link from 'next/link';
-import Image from 'next/image';
-import { useState, useEffect } from 'react';
-import { ArrowRight, Facebook, Globe, Instagram, Moon, PenTool, Sun } from 'lucide-react';
-
-const lightPurplePaperTexture = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22480%22%3E%3Cfilter%20id%3D%22crumple%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22turbulence%22%20baseFrequency%3D%220.015%200.04%22%20numOctaves%3D%223%22%20seed%3D%2227%22%20result%3D%22noise%22%2F%3E%3CfeDiffuseLighting%20in%3D%22noise%22%20lighting-color%3D%22%23ffffff%22%20surfaceScale%3D%227%22%20diffuseConstant%3D%221.2%22%20result%3D%22light%22%3E%3CfeDistantLight%20azimuth%3D%22225%22%20elevation%3D%2242%22%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%22480%22%20height%3D%22480%22%20fill%3D%22%23f4edfb%22%2F%3E%3Crect%20width%3D%22480%22%20height%3D%22480%22%20filter%3D%22url(%23crumple)%22%20opacity%3D%220.11%22%20style%3D%22mix-blend-mode%3Amultiply%22%2F%3E%3C%2Fsvg%3E";
-
-const logoProjects = [
-  {
-    title: 'Tree of Life Logo',
-    image: '/LLC%20-%207.png',
-    alt: 'Tree of Life custom tree-woman logo in warm orange',
-    description: 'A custom tree-woman silhouette with a warm orange colour palette and meaningful natural symbolism.',
-    background: '#000000',
-  },
-  {
-    title: 'ACMU Circle Logo',
-    image: '/ACMU%20Circle%20Logo%20%2B%20Transparent.png',
-    alt: 'Australian Chinese Medicine Union circular multi-coloured logo',
-    description: 'A circular, multi-coloured emblem created for the Australian Chinese Medicine Union.',
-    background: '#000000',
-  },
-  {
-    title: 'Rainbow Hub Logo',
-    image: '/Rainbow%20Hub%20Logo%20%281%29.png.png',
-    alt: 'Rainbow Hub colourful infinity-style logo with connected figures',
-    description: 'A vibrant rainbow infinity-style symbol with interconnected figures, expressing connection and community.',
-    background: '#000000',
-  },
-  {
-    title: 'The Psychic Online Logo',
-    image: '/Ros%20Logo%201-1%20-Green%20%23009966.png.png',
-    alt: 'The Psychic Online green celestial emblem with a central pentacle',
-    description: 'A mystical green emblem featuring celestial details, luminous linework and a central pentacle.',
-    background: '#202124',
-  },
-  {
-    title: 'FFF Logo',
-    image: '/FFF%20logo.png',
-    alt: 'FFF illustrated winged heart and stethoscope logo in purple and teal',
-    description: 'An illustrated winged heart and stethoscope emblem in rich purple and teal tones.',
-    background: '#ffffff',
   },
 ];
 
@@ -194,7 +194,6 @@ export default function Projects() {
               <h2 className="projects-section-title" style={{ margin: '0 0 12px', color: headingText, fontWeight: 700 }}>Logo Designs</h2>
               <p style={{ margin: 0, color: bodyText }}>Distinctive, memorable identities created for each business.</p>
             </div>
-
             <div className="projects-logo-grid">
               {logoProjects.map((logo) => (
                 <article key={logo.title} style={{ display: 'flex', flexDirection: 'column', background: cardBackground, borderRadius: 20, overflow: 'hidden', border: '1px solid rgba(123, 47, 190, 0.22)', boxShadow: '0 18px 45px rgba(70, 30, 110, 0.12)' }}>
