@@ -1,4 +1,4 @@
-    title: 'The Psychic Online Logo','use client';
+'use client';
 
 import Link from 'next/link';
 import Image from 'next/image';
@@ -30,7 +30,7 @@ const logoProjects = [
     background: '#000000',
   },
   {
-    title: 'The Mystic Oracle Logo',
+    title: 'The Psychic Online Logo',
     image: '/Ros%20Logo%201-1%20-Green%20%23009966.png.png',
     alt: 'The Psychic Online green celestial emblem with a central pentacle',
     description: 'A mystical green emblem featuring celestial details, luminous linework and a central pentacle.',
