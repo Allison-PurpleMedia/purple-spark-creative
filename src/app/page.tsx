@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type FormEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { Palette, PenTool, Layout, Globe, Mail, MapPin, ArrowRight, Instagram, Facebook, Sun, Moon } from 'lucide-react';
 
@@ -80,6 +80,35 @@ export default function Home() {
   const [isDark, setIsDark] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === '/';
+  const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [formMessage, setFormMessage] = useState('');
+
+  const handleContactSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setFormStatus('sending');
+    setFormMessage('');
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/allison@purplesparkcreative.com', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const result = await response.json();
+
+      if (!response.ok || result.success === false || result.success === 'false') {
+        throw new Error(result.message || 'The message could not be sent.');
+      }
+
+      form.reset();
+      setFormStatus('success');
+      setFormMessage('Thanks! Your message has been sent. We’ll be in touch soon.');
+    } catch (error) {
+      setFormStatus('error');
+      setFormMessage('Sorry, your message could not be sent. Please email allison@purplesparkcreative.com directly.');
+    }
+  };
 
   useEffect(() => {
     const saved = localStorage.getItem('darkMode');
@@ -348,20 +377,24 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                <form style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                <form onSubmit={handleContactSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                  <input type="hidden" name="_subject" value="New Purple Spark Creative website enquiry" />
+                  <input type="hidden" name="_template" value="table" />
+                  <input type="hidden" name="_captcha" value="false" />
+                  <input type="text" name="_honey" tabIndex={-1} autoComplete="off" style={{ display: 'none' }} />
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
                     <div>
                       <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 500, color: isDark ? '#9ca3af' : '#475569', marginBottom: 8 }}>Name</label>
-                      <input type="text" placeholder="Your name" style={{ width: '100%', padding: '12px 16px', background: isDark ? '#374151' : '#f8fafc', border: isDark ? '1px solid #4b5563' : '1px solid #e2e8f0', borderRadius: 12, fontSize: '1rem', color: isDark ? 'white' : '#1e293b' }} />
+                      <input type="text" name="name" placeholder="Your name" required style={{ width: '100%', padding: '12px 16px', background: isDark ? '#374151' : '#f8fafc', border: isDark ? '1px solid #4b5563' : '1px solid #e2e8f0', borderRadius: 12, fontSize: '1rem', color: isDark ? 'white' : '#1e293b' }} />
                     </div>
                     <div>
                       <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 500, color: isDark ? '#9ca3af' : '#475569', marginBottom: 8 }}>Email</label>
-                      <input type="email" placeholder="your@email.com" style={{ width: '100%', padding: '12px 16px', background: isDark ? '#374151' : '#f8fafc', border: isDark ? '1px solid #4b5563' : '1px solid #e2e8f0', borderRadius: 12, fontSize: '1rem', color: isDark ? 'white' : '#1e293b' }} />
+                      <input type="email" name="email" placeholder="your@email.com" required style={{ width: '100%', padding: '12px 16px', background: isDark ? '#374151' : '#f8fafc', border: isDark ? '1px solid #4b5563' : '1px solid #e2e8f0', borderRadius: 12, fontSize: '1rem', color: isDark ? 'white' : '#1e293b' }} />
                     </div>
                   </div>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 500, color: isDark ? '#9ca3af' : '#475569', marginBottom: 8 }}>Service Interested In</label>
-                    <select style={{ width: '100%', padding: '12px 16px', background: isDark ? '#374151' : '#f8fafc', border: isDark ? '1px solid #4b5563' : '1px solid #e2e8f0', borderRadius: 12, fontSize: '1rem', color: isDark ? 'white' : '#1e293b' }}>
+                    <select name="service" required style={{ width: '100%', padding: '12px 16px', background: isDark ? '#374151' : '#f8fafc', border: isDark ? '1px solid #4b5563' : '1px solid #e2e8f0', borderRadius: 12, fontSize: '1rem', color: isDark ? 'white' : '#1e293b' }}>
                       <option>Branding Kit</option>
                       <option>Logo Design</option>
                       <option>Social Media Graphics</option>
@@ -371,9 +404,12 @@ export default function Home() {
                   </div>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 500, color: isDark ? '#9ca3af' : '#475569', marginBottom: 8 }}>Message</label>
-                    <textarea rows={4} placeholder="Tell us about your project..." style={{ width: '100%', padding: '12px 16px', background: isDark ? '#374151' : '#f8fafc', border: isDark ? '1px solid #4b5563' : '1px solid #e2e8f0', borderRadius: 12, fontSize: '1rem', color: isDark ? 'white' : '#1e293b', resize: 'vertical' }} />
+                    <textarea rows={4} name="message" placeholder="Tell us about your project..." required style={{ width: '100%', padding: '12px 16px', background: isDark ? '#374151' : '#f8fafc', border: isDark ? '1px solid #4b5563' : '1px solid #e2e8f0', borderRadius: 12, fontSize: '1rem', color: isDark ? 'white' : '#1e293b', resize: 'vertical' }} />
                   </div>
-                  <button type="submit" style={{ width: '100%', padding: '16px 32px', background: '#7c3aed', color: 'white', fontWeight: 600, borderRadius: 12, border: 'none', cursor: 'pointer', fontSize: '1rem' }}>Send Message</button>
+                  <button type="submit" disabled={formStatus === 'sending'} style={{ width: '100%', padding: '16px 32px', background: '#7c3aed', color: 'white', fontWeight: 600, borderRadius: 12, border: 'none', cursor: formStatus === 'sending' ? 'wait' : 'pointer', fontSize: '1rem', opacity: formStatus === 'sending' ? 0.7 : 1 }}>{formStatus === 'sending' ? 'Sending…' : 'Send Message'}</button>
+                  {formMessage && (
+                    <p role="status" aria-live="polite" style={{ margin: 0, color: formStatus === 'success' ? (isDark ? '#86efac' : '#15803d') : (isDark ? '#fca5a5' : '#b91c1c'), fontSize: '0.875rem', lineHeight: 1.5 }}>{formMessage}</p>
+                  )}
                 </form>
               </div>
             </div>
