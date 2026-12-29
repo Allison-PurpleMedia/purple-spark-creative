@@ -148,38 +148,60 @@ export default function Home() {
 
       <main style={{ paddingTop: 80 }}>
         {/* Hero Section */}
-        <section style={{ position: 'relative', overflow: 'hidden', padding: '120px 0', background: 'linear-gradient(135deg, #6d28d9 0%, #7c3aed 50%, #a855f7 100%)' }}>
-          <div style={{ position: 'absolute', inset: 0 }} />
+        <section style={{ position: 'relative', overflow: 'hidden', padding: '96px 0 110px', background: 'radial-gradient(circle at 12% 18%, rgba(217,70,239,0.34) 0%, transparent 34%), radial-gradient(circle at 88% 78%, rgba(0,212,255,0.25) 0%, transparent 34%), linear-gradient(135deg, #1A0A2E 0%, #42125f 48%, #6d28d9 100%)' }}>
+          <div style={{ position: 'absolute', top: 70, right: '7%', color: '#67e8f9', fontSize: 42, transform: 'rotate(12deg)', opacity: 0.9 }}>✦</div>
+          <div style={{ position: 'absolute', bottom: 54, left: '5%', color: '#f0abfc', fontSize: 30, transform: 'rotate(-12deg)', opacity: 0.75 }}>✧</div>
+          <div style={{ position: 'absolute', width: 420, height: 420, border: '1px solid rgba(255,255,255,0.1)', borderRadius: '50%', top: -220, left: '42%' }} />
           <div style={{ position: 'relative', maxWidth: 1280, margin: '0 auto', padding: '0 24px' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: 48, alignItems: 'center' }}>
-              <div>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 9999, fontSize: '0.875rem', background: 'rgba(255,255,255,0.2)', color: 'white', marginBottom: 24 }}>
-                  <span style={{ width: 8, height: 8, background: '#00D4FF', borderRadius: '50%' }} />
-                  Created for you
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 64, alignItems: 'center' }}>
+              <div style={{ position: 'relative', zIndex: 5 }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 9, padding: '9px 16px', borderRadius: 9999, fontSize: '0.82rem', letterSpacing: '0.04em', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', color: '#f5f3ff', marginBottom: 26, backdropFilter: 'blur(10px)' }}>
+                  <span style={{ width: 8, height: 8, background: '#00D4FF', borderRadius: '50%', boxShadow: '0 0 16px #00D4FF' }} />
+                  Custom design, created for you
                 </div>
-                <h1 style={{ fontSize: '3rem', fontWeight: 700, color: 'white', marginBottom: 24, lineHeight: 1.2 }}>
-                  We Create Beautiful Brands for Small Businesses
+                <h1 style={{ fontSize: 'clamp(2.9rem, 5.4vw, 4.9rem)', fontWeight: 800, letterSpacing: '-0.045em', color: 'white', marginBottom: 26, lineHeight: 1.02, maxWidth: 680 }}>
+                  Big brand energy for <span style={{ display: 'inline-block', background: 'linear-gradient(90deg, #f0abfc 0%, #e879f9 35%, #67e8f9 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>small businesses.</span>
                 </h1>
-                <p style={{ fontSize: '1.125rem', color: 'rgba(255,255,255,0.9)', marginBottom: 32, maxWidth: 500 }}>
-                  Brand kits, logo design, and social media graphics for small to medium sized business owners in Australia, New Zealand & USA.
+                <p style={{ fontSize: '1.16rem', color: 'rgba(255,255,255,0.78)', marginBottom: 32, maxWidth: 570, lineHeight: 1.75 }}>
+                  Logos, brand kits and scroll-stopping social graphics — thoughtfully designed to help your business look polished, feel like you and get noticed.
                 </p>
-                <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-                  <Link href="#contact" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '16px 32px', background: 'white', color: '#7c3aed', fontWeight: 600, borderRadius: 12, textDecoration: 'none' }}>
-                    Contact Us Now <ArrowRight size={20} />
+                <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 28 }}>
+                  <Link href="#contact" style={{ display: 'inline-flex', alignItems: 'center', gap: 9, padding: '16px 28px', background: 'linear-gradient(135deg, #00d4ff 0%, #67e8f9 100%)', color: '#1A0A2E', fontWeight: 700, borderRadius: 14, textDecoration: 'none', boxShadow: '0 12px 32px rgba(0,212,255,0.25)' }}>
+                    Let&apos;s create something <ArrowRight size={20} />
                   </Link>
-                  <Link href="#portfolio" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '16px 32px', background: 'transparent', color: 'white', fontWeight: 600, borderRadius: 12, border: '2px solid white', textDecoration: 'none' }}>
-                    View Portfolio
+                  <Link href="#portfolio" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '15px 27px', background: 'rgba(255,255,255,0.08)', color: 'white', fontWeight: 600, borderRadius: 14, border: '1px solid rgba(255,255,255,0.38)', textDecoration: 'none', backdropFilter: 'blur(10px)' }}>
+                    See my work
                   </Link>
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 20px', color: 'rgba(255,255,255,0.68)', fontSize: '0.86rem' }}>
+                  <span><span style={{ color: '#67e8f9', marginRight: 7 }}>✓</span>Made for your business</span>
+                  <span><span style={{ color: '#67e8f9', marginRight: 7 }}>✓</span>Clear, upfront pricing</span>
+                  <span><span style={{ color: '#67e8f9', marginRight: 7 }}>✓</span>AU · NZ · USA</span>
                 </div>
               </div>
-              <div style={{ position: 'relative' }}>
-                <div style={{ position: 'relative', aspectRatio: '1', maxWidth: 500, margin: '0 auto' }}>
-                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(123,47,190,0.2) 0%, rgba(0,212,255,0.2) 100%)', borderRadius: 32, transform: 'rotate(3deg)' }} />
-                  <div style={{ position: 'absolute', inset: 0, background: 'white', borderRadius: 32, overflow: 'hidden', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
-                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800" alt="Creative design" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+
+              <div style={{ position: 'relative', width: 'min(100%, 540px)', aspectRatio: '1 / 1', margin: '0 auto' }}>
+                <div style={{ position: 'absolute', inset: '8%', borderRadius: '50%', background: 'linear-gradient(135deg, rgba(232,121,249,0.35), rgba(0,212,255,0.3))', filter: 'blur(42px)' }} />
+                <div style={{ position: 'absolute', top: '3%', right: '1%', width: '49%', height: '43%', padding: 20, background: '#09090b', borderRadius: 26, border: '1px solid rgba(255,255,255,0.22)', boxShadow: '0 28px 60px rgba(0,0,0,0.35)', transform: 'rotate(7deg)', zIndex: 3, overflow: 'hidden' }}>
+                  <img src="/Rainbow%20Hub%20Logo%20(1).png.png" alt="Rainbow Hub client logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                  <span style={{ position: 'absolute', right: 14, bottom: 12, color: 'rgba(255,255,255,0.65)', fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Client logo</span>
+                </div>
+                <div style={{ position: 'absolute', top: '10%', left: '0%', width: '70%', height: '66%', padding: 30, background: 'white', borderRadius: 32, boxShadow: '0 32px 70px rgba(0,0,0,0.38)', transform: 'rotate(-6deg)', zIndex: 2, overflow: 'hidden' }}>
+                  <img src="/FFF%20logo.png" alt="Custom purple wing client logo" style={{ width: '100%', height: 'calc(100% - 26px)', objectFit: 'contain' }} />
+                  <div style={{ position: 'absolute', left: 24, bottom: 20, display: 'flex', alignItems: 'center', gap: 8, color: '#6d28d9', fontSize: '0.76rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                    <span style={{ width: 22, height: 3, borderRadius: 9, background: '#00d4ff' }} /> Logo design
                   </div>
-                  <div style={{ position: 'absolute', bottom: -16, left: -16, width: 96, height: 96, background: 'linear-gradient(135deg, #7c3aed 0%, #00d4ff 100%)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)' }}>
-                    <Palette size={40} color="white" />
+                </div>
+                <div style={{ position: 'absolute', right: '1%', bottom: '1%', width: '52%', height: '43%', padding: 18, background: '#151517', borderRadius: 26, border: '1px solid rgba(255,255,255,0.2)', boxShadow: '0 28px 60px rgba(0,0,0,0.38)', transform: 'rotate(5deg)', zIndex: 4, overflow: 'hidden' }}>
+                  <img src="/Ros%20Logo%201-1%20-Green%20%23009966.png.png" alt="Neon green custom client logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                </div>
+                <div style={{ position: 'absolute', left: '2%', bottom: '4%', zIndex: 6, display: 'flex', alignItems: 'center', gap: 12, padding: '14px 18px', background: 'rgba(255,255,255,0.95)', borderRadius: 18, boxShadow: '0 18px 45px rgba(0,0,0,0.28)', transform: 'rotate(-3deg)' }}>
+                  <div style={{ width: 46, height: 46, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #7c3aed, #00d4ff)', flexShrink: 0 }}>
+                    <Palette size={25} color="white" />
+                  </div>
+                  <div>
+                    <p style={{ color: '#1e293b', fontWeight: 800, fontSize: '0.92rem', lineHeight: 1.2 }}>Made to stand out</p>
+                    <p style={{ color: '#64748b', fontSize: '0.74rem', marginTop: 4 }}>Not just another template</p>
                   </div>
                 </div>
               </div>
